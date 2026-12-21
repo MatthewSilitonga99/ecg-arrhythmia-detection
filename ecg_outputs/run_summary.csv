@@ -1,0 +1,2 @@
+name,seed,best_epoch,epochs_run,val_macro_f1,train_time_s,mean_epoch_time_s,arch,use_rr,weighted
+E2_resnet_rr,2,12,20,0.49121567835270197,45.85214114189148,1.5688673973083496,resnet,True,False

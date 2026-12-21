@@ -1,0 +1,8 @@
+torch
+streamlit
+plotly
+wfdb
+scipy
+pandas
+matplotlib
+numpy
