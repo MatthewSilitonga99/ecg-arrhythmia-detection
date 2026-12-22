@@ -1,0 +1,23 @@
+record,file,beats,N,S,V,F,app_verdict,app_flagged,app_flagged_S,app_flagged_V,app_flagged_F,false_alarms,note_id
+100,rec100_360Hz_ecg.csv,223,222,1,0,0,green,0,0,0,0,0,"Hampir semua normal, 1 detak S terlewat"
+103,rec103_360Hz_ecg.csv,212,212,0,0,0,green,0,0,0,0,0,"Normal, cocok untuk percobaan pertama"
+105,rec105_360Hz_ecg.csv,250,242,0,8,0,green,0,0,0,0,0,"Terlewat: hijau, padahal ada 8 detak V"
+111,rec111_360Hz_ecg.csv,207,207,0,0,0,amber,2,0,2,0,2,Alarm palsu (left bundle branch block)
+113,rec113_360Hz_ecg.csv,174,173,1,0,0,green,0,0,0,0,0,"Hampir semua normal, 1 detak S terlewat"
+117,rec117_360Hz_ecg.csv,150,150,0,0,0,amber,4,0,4,0,4,Alarm palsu: semua detak sebenarnya N
+121,rec121_360Hz_ecg.csv,182,182,0,0,0,green,0,0,0,0,0,Normal
+123,rec123_360Hz_ecg.csv,149,149,0,0,0,red,34,34,0,0,34,Alarm palsu paling jelas: semua detak sebenarnya N
+200,rec200_360Hz_ecg.csv,253,175,0,78,0,red,76,0,76,0,0,"Banyak detak ventrikular, terdeteksi dengan baik"
+202,rec202_360Hz_ecg.csv,159,158,0,1,0,amber,1,0,1,0,0,"1 detak V, terdeteksi. Pasien sama dengan record validasi 201"
+210,rec210_360Hz_ecg.csv,268,247,0,20,1,amber,14,0,14,0,0,"Fibrilasi atrium dengan detak V, sebagian terlewat"
+212,rec212_360Hz_ecg.csv,277,277,0,0,0,amber,2,0,2,0,2,Alarm palsu (right bundle branch block)
+213,rec213_360Hz_ecg.csv,331,281,1,9,40,amber,7,0,7,0,0,"Banyak detak fusi (F), hampir semua terlewat"
+214,rec214_360Hz_ecg.csv,230,207,0,23,0,red,41,0,39,2,20,"Ada detak V, dan sebagian tanda adalah alarm palsu"
+219,rec219_360Hz_ecg.csv,228,217,0,10,1,amber,8,0,8,0,0,Fibrilasi atrium dengan beberapa detak V
+221,rec221_360Hz_ecg.csv,241,197,0,44,0,red,48,6,40,2,8,Fibrilasi atrium dengan detak V
+222,rec222_360Hz_ecg.csv,221,221,0,0,0,green,0,0,0,0,0,Normal pada 3 menit pertama
+228,rec228_360Hz_ecg.csv,210,166,0,44,0,red,36,0,35,1,6,Sebagian detak V terlewat
+231,rec231_360Hz_ecg.csv,167,164,1,2,0,amber,1,0,1,0,0,"Blok AV derajat 2, sebagian detak abnormal terlewat"
+232,rec232_360Hz_ecg.csv,175,49,126,0,0,red,59,0,59,0,8,"Banyak detak S, tetapi aplikasi menyebutnya V"
+233,rec233_360Hz_ecg.csv,313,219,3,90,1,red,84,0,84,0,0,"Banyak detak ventrikular, terdeteksi dengan baik"
+234,rec234_360Hz_ecg.csv,278,278,0,0,0,green,0,0,0,0,0,Normal
