@@ -46,8 +46,29 @@ The browser opens at http://localhost:8501. Stop it with Ctrl+C in the terminal.
 If PowerShell blocks `activate`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or skip the venv lines.
 `plotly` is optional: without it the app falls back to static charts.
 
-## 3. Fill the report
-Every [RESULT] in the report comes from the files in ecg_outputs (named in each section).
+## 3. Results and where they come from
+| Folder or file | Run |
+|---|---|
+| `ecg_outputs/comparison_run/` | First full run on Colab (4 configurations x 3 seeds, 20 December 2026). Source of the model comparison in the report. |
+| `ecg_outputs/` (`results.json`, `best_model.pt`, `errors_per_record.csv`, `robustness_noise.csv`, `figures/`) | Final model: E2, seed 2, retrained alone on Kaggle (21 December 2026). This is the model in the app. |
+| `ecg_outputs/replication_run_kaggle.csv` | Second full run of the same 12 trainings on Kaggle (21 December 2026). |
+| `ecg_outputs/history_*.csv` | Per-epoch curves of the Kaggle runs. `history_E2_resnet_rr_seed2.csv` belongs to the final model. |
+
+Test macro-F1 on 22 unseen records, mean and standard deviation over 3 seeds:
+
+| Run | First run | Second run |
+|---|---|---|
+| B0 plain CNN | 0.445 ± 0.002 | 0.439 ± 0.030 |
+| E1 ResNet-1D | 0.434 ± 0.030 | 0.421 ± 0.034 |
+| E2 ResNet-1D + RR (final) | 0.471 ± 0.004 | 0.458 ± 0.027 |
+| E3 E2 + class weights | 0.395 ± 0.027 | 0.373 ± 0.022 |
+
+## 4. Check the final model yourself
+`evaluate.py` scores `best_model.pt` on the 22 test records, once with the cardiologists' beat positions
+and once with the app's automatic beat detector. Download MIT-BIH from PhysioNet, then:
+
+    pip install scikit-learn
+    python evaluate.py path/to/mit-bih-arrhythmia-database-1.0.0
 
 ## Data credit
 The recordings in `ecg_outputs/samples/` are excerpts from the
