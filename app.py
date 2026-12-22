@@ -201,13 +201,16 @@ with st.container(key="panel_input"):
             c_rec.info("No examples found in ecg_outputs/samples.")
         else:
             names = {sample_info(p): p for p in samples}
-            pick = names[c_rec.selectbox("Record (unseen test patients, 3 min each)", list(names))]
-            raw = pd.read_csv(pick)["ecg"].to_numpy(float)
-            ann_path = pick.replace("_ecg.csv", "_ann.csv")
-            if os.path.exists(ann_path):
-                ref = pd.read_csv(ann_path)
-            rec_key = pick
-            rec_name = "Record " + os.path.basename(pick).split("_")[0].replace("rec", "")
+            choice = c_rec.selectbox("Record (unseen test patients, 3 min each)", list(names), index=None,
+                                     placeholder="Choose a record")
+            if choice is not None:
+                pick = names[choice]
+                raw = pd.read_csv(pick)["ecg"].to_numpy(float)
+                ann_path = pick.replace("_ecg.csv", "_ann.csv")
+                if os.path.exists(ann_path):
+                    ref = pd.read_csv(ann_path)
+                rec_key = pick
+                rec_name = "Record " + os.path.basename(pick).split("_")[0].replace("rec", "")
     else:
         with c_rec:
             u1, u2, u3 = st.columns([2.2, 1, 1], vertical_alignment="bottom")
@@ -228,8 +231,10 @@ with st.container(key="panel_input"):
                                         "Fewer alarms = only clear-cut beats flagged.") or "Balanced"
 
 if raw is None:
-    st.markdown('<div class="note" style="padding:24px 4px">Choose an example record or upload a CSV above to start.</div>',
-                unsafe_allow_html=True)
+    with st.container(key="panel_empty"):
+        st.markdown('<div class="section-title">No recording selected yet</div>'
+                    '<div class="sub" style="font-size:.9rem;margin:8px 0 14px">Choose an example record or upload a CSV '
+                    'above to start. The analysis will appear here.</div>', unsafe_allow_html=True)
     st.stop()
 if len(raw) < 5 * fs:
     st.error("Please provide at least 5 seconds of ECG.")
