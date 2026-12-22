@@ -3,8 +3,6 @@
 Run (from this folder):  streamlit run app.py
 Needs ecg_model.py and ecg_outputs/best_model.pt next to this file
 (ecg_outputs/samples/ holds example records exported by the notebook).
-Earlier interfaces are kept as app_old.py and app_v2.py; the model, preprocessing
-and predictions are exactly the same in all three.
 
 Decision support for ECG triage, not a diagnosis: every flagged beat must be reviewed by a clinician.
 """
@@ -216,11 +214,16 @@ with st.container(key="panel_input"):
                                  help="Samples per second of your recording. It is resampled to 360 Hz.")
             col = u3.text_input("Column", "", placeholder="first column")
         if up is not None:
-            df = pd.read_csv(io.BytesIO(up.getvalue()))
+            try:
+                df = pd.read_csv(io.BytesIO(up.getvalue()))
+            except (ValueError, UnicodeDecodeError):   # empty or not a CSV
+                st.error("This file could not be read as a CSV. Please check it and try again.")
+                st.stop()
             if col and col not in df.columns:
                 st.error(f"Column '{col}' not found. Columns: {', '.join(map(str, df.columns))}")
                 st.stop()
-            raw = (df[col] if col else df.iloc[:, 0]).to_numpy(float)
+            # text becomes NaN here and is reported by the check below
+            raw = pd.to_numeric(df[col] if col else df.iloc[:, 0], errors="coerce").to_numpy(float)
             rec_key = f"{up.name}-{fs}-{col}"
             rec_name = up.name
     mode = c_lvl.segmented_control("Alert level", list(SENSITIVITY), default="Balanced", key="mode",
@@ -235,7 +238,7 @@ if len(raw) < 5 * fs:
     st.error("Please provide at least 5 seconds of ECG.")
     st.stop()
 if not np.isfinite(raw).all():
-    st.error("The ECG column contains empty or non-numeric values. Please clean the file and try again.")
+    st.error("The selected column contains empty or non-numeric values. Type the name of the ECG column, or clean the file and try again.")
     st.stop()
 
 thr_key = f"thr_{mode}"

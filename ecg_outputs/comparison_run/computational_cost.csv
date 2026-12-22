@@ -1,0 +1,5 @@
+name,params,size_MB,MACs_per_beat,train_time_s,cpu_ms_per_beat,gpu_ms_per_beat,cpu_s_per_30min_record(~2200 beats)
+B0_cnn,45924,0.1923,3671296,23.3866,0.2211,0.0071,0.486
+E1_resnet,43172,0.1932,4884992,1183.9234,0.5684,0.0115,1.25
+E2_resnet_rr,43764,0.1961,4885568,1332.7139,0.4859,0.0115,1.069
+E3_resnet_rr_wce,43764,0.1961,4885568,1816.1864,0.5743,0.0115,1.263
