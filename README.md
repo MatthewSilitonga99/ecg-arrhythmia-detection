@@ -16,18 +16,26 @@ The final model is E2 (ResNet-1D + RR features, unweighted loss), seed 2.
 3. The last cell downloads `ecg_outputs_final.zip`: `best_model.pt` (E2), `results.json`, `errors_per_record.csv`, `robustness_noise.csv`, `figures/confusion_matrix.png`, error figures, samples and the app.
 Keep the first `ecg_outputs.zip`: its CSVs hold the 3-seed comparison of all four runs.
 
+## App online (Streamlit Community Cloud)
+1. Sign in at https://share.streamlit.io with GitHub and click **Create app**, then **Yup, I have an app**.
+2. Repository `MatthewSilitonga99/ecg-arrhythmia-detection`, branch `main`, main file path `app.py`.
+3. In **Advanced settings** choose Python 3.12, leave Secrets empty, then **Save** and **Deploy**.
+
+`requirements.txt` installs the CPU-only build of torch to keep the install small. The free tier puts an app
+to sleep after 12 hours without visitors; anyone can wake it from the page. Uploaded CSVs are sent to
+Streamlit's servers in the United States, so do not upload identifiable patient data.
+
 ## 2. App on your own computer (optional)
 The app (`app.py`) runs locally in your browser. It needs `app.py`, `ecg_model.py` and the
 `ecg_outputs` folder (with `best_model.pt` and `samples/`) in the same folder.
 The `.streamlit/config.toml` file sets the app's colours; keep it next to `app.py`.
 
-Windows (Command Prompt or PowerShell, Python 3.10+):
+Windows (Command Prompt or PowerShell, Python 3.11+):
 
     git clone https://github.com/MatthewSilitonga99/ecg-arrhythmia-detection.git
     cd ecg-arrhythmia-detection
     py -m venv .venv
     .venv\Scripts\activate
-    pip install torch --index-url https://download.pytorch.org/whl/cpu
     pip install -r requirements.txt
     streamlit run app.py
 
