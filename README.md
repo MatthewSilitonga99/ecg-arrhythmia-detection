@@ -1,4 +1,6 @@
-# ECG arrhythmia project: how to run
+# ECG Arrhythmia Detection with a 1D ResNet and RR-Interval Features
+
+How to run the notebook and the app.
 
 ## 1. Notebook (Colab)
 1. Upload `ECG_Arrhythmia_Colab.ipynb` to Colab (File > Upload notebook).
