@@ -63,6 +63,7 @@ h1, h2, h3, h4 {{color: {INK}; letter-spacing: -0.01em;}}
 /* panels: keyed containers */
 [class*="st-key-panel"] {{background: #fff; border: 1px solid {LINE}; border-radius: 18px; padding: 18px 20px;}}
 .st-key-panel_input {{padding: 14px 18px;}}
+.st-key-clear button p {{white-space: nowrap;}}
 
 /* top bar */
 .topbar {{display: flex; align-items: center; justify-content: space-between; margin: 0 0 14px 0;}}
@@ -193,16 +194,30 @@ and a clean result does not rule out arrhythmia. Trained on MIT-BIH (47 patients
 # ------------------------------------------------------------------ input bar
 samples = sorted(glob.glob(os.path.join(OUT_DIR, "samples", "*_ecg.csv")))
 raw, fs, ref, rec_key, rec_name = None, FS, None, None, ""
+
+
+def clear_all():
+    """Back to the empty start page. New widget keys are needed to empty the inputs, the file uploader included."""
+    run = st.session_state.get("input_run", 0) + 1
+    st.session_state.clear()
+    st.session_state["input_run"] = run
+
+
+run = st.session_state.get("input_run", 0)
 with st.container(key="panel_input"):
-    c_src, c_rec, c_lvl = st.columns([1.1, 2.4, 1.6], vertical_alignment="bottom")
-    src = c_src.segmented_control("Source", ["Example", "Upload CSV"], default="Example", key="src") or "Example"
+    c_src, c_rec, c_lvl, c_clr = st.columns([1.05, 2.2, 1.7, 0.6], vertical_alignment="bottom")
+    # drawn before the file is read, so it is there even when the file gives an error
+    c_clr.button("Clear", key="clear", on_click=clear_all, width="stretch",
+                 help="Remove the current recording and results, and start over with a new one.")
+    src = c_src.segmented_control("Source", ["Example", "Upload CSV"], default="Example",
+                                  key=f"src_{run}") or "Example"
     if src == "Example":
         if not samples:
             c_rec.info("No examples found in ecg_outputs/samples.")
         else:
             names = {sample_info(p): p for p in samples}
             choice = c_rec.selectbox("Record (unseen test patients, 3 min each)", list(names), index=None,
-                                     placeholder="Choose a record")
+                                     placeholder="Choose a record", key=f"record_{run}")
             if choice is not None:
                 pick = names[choice]
                 raw = pd.read_csv(pick)["ecg"].to_numpy(float)
@@ -214,10 +229,11 @@ with st.container(key="panel_input"):
     else:
         with c_rec:
             u1, u2, u3 = st.columns([2.2, 1, 1], vertical_alignment="bottom")
-            up = u1.file_uploader("CSV with one ECG column (lead II, mV)", type=["csv", "txt"])
-            fs = u2.number_input("Sampling rate (Hz)", 50, 2000, FS,
+            up = u1.file_uploader("CSV with one ECG column (lead II, mV)", type=["csv", "txt"],
+                                  key=f"file_{run}")
+            fs = u2.number_input("Sampling rate (Hz)", 50, 2000, FS, key=f"fs_{run}",
                                  help="Samples per second of your recording. It is resampled to 360 Hz.")
-            col = u3.text_input("Column", "", placeholder="first column")
+            col = u3.text_input("Column", "", placeholder="first column", key=f"col_{run}")
         if up is not None:
             df = pd.read_csv(io.BytesIO(up.getvalue()))
             if col and col not in df.columns:
@@ -226,7 +242,7 @@ with st.container(key="panel_input"):
             raw = (df[col] if col else df.iloc[:, 0]).to_numpy(float)
             rec_key = f"{up.name}-{fs}-{col}"
             rec_name = up.name
-    mode = c_lvl.segmented_control("Alert level", list(SENSITIVITY), default="Balanced", key="mode",
+    mode = c_lvl.segmented_control("Alert level", list(SENSITIVITY), default="Balanced", key=f"mode_{run}",
                                    help="Catch more = more beats flagged (higher sensitivity, more false alarms). "
                                         "Fewer alarms = only clear-cut beats flagged.") or "Balanced"
 
